@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kidz World — Playful Shopping for Kids</title>
+  <meta name="description" content="Kidz World — colorful, playful shopping for kids. Responsive demo page." />
+  <style>
+    /* ============================
+       Kidz World — Responsive CSS
+       ============================ */
+    :root{
+      --bg: #fffaf2;
+      --card: #ffffff;
+      --muted: #6b6b6b;
+      --accent: #ff6b6b;
+      --accent-2: #6bd4ff;
+      --accent-3: #ffd86b;
+      --shadow: 0 6px 18px rgba(17,17,17,0.08);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --gap: 18px;
+      --max-width: 1200px;
+      --nav-h: 72px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    * { box-sizing: border-box; }
+    html,body { height:100%; margin:0; background:linear-gradient(180deg,#fffaf2 0%, #f8fff7 100%); color:#222; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    a { color:inherit; text-decoration:none; }
+    img { max-width:100%; display:block; }
+
+    /* Container */
+    .wrap{
+      max-width: var(--max-width);
+      margin: 28px auto;
+      padding: 0 20px 80px;
+    }
+
+      /* Interactivity + themes */
+      body.theme-dark { --bg: #021428; --card: #07283a; --muted: #9fc2d9; --accent: #ffd86b; --accent-2: #6bd4ff; background: linear-gradient(180deg,#021428 0%, #042b3a 100%); color: #e7f8ff; }
+      body { transition: background 360ms ease, color 360ms ease; }
+
+      /* Card hover / focus animations */
+      .card { transition: transform 260ms cubic-bezier(.2,.9,.2,1), box-shadow 260ms ease; will-change: transform; }
+      .card:hover { transform: translateY(-8px) rotate(-0.6deg); box-shadow: 0 18px 40px rgba(2,8,20,0.18); }
+      .card:focus { outline: 3px solid rgba(107,212,255,0.18); transform: translateY(-6px); }
+      .thumb .toy { transition: transform 400ms ease; }
+      .card:hover .thumb .toy { transform: translateY(-6px) rotate(-3deg) scale(1.02); }
+
+      /* Reduced motion respect */
+      @media (prefers-reduced-motion: reduce) {
+        .card, .thumb .toy, body { transition: none !important; }
+      }
+
+    /* Header */
+    header {
+      height: var(--nav-h);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:22px;
+    }
+    .brand {
+      display:flex; align-items:center; gap:12px;
+    }
+    .logo {
+      width:54px; height:54px; border-radius:12px;
+      background: linear-gradient(135deg,var(--accent),var(--accent-3));
+      display:flex; align-items:center; justify-content:center;
+      color:white; font-weight:700; font-size:20px; box-shadow: var(--shadow);
+    }
+    .brand h1 { margin:0; font-size:18px; line-height:1; }
+    .brand p { margin:0; font-size:12px; color:var(--muted); }
+
+    /* Nav & actions */
+    .nav-actions { display:flex; align-items:center; gap:12px; }
+    .search {
+      display:flex; align-items:center; gap:8px;
+      background: #fff; padding:8px 12px; border-radius:12px; box-shadow:var(--shadow);
+      min-width:220px;
+    }
+    .search input { border:0; outline:none; font-size:14px; background:transparent; width:100%; }
+    .icon-btn {
+      background: linear-gradient(180deg, #fff 0%, #fff 100%);
+      border-radius:12px; padding:8px; display:inline-flex; align-items:center; justify-content:center;
+      box-shadow: var(--shadow); width:44px; height:44px; cursor:pointer;
+    }
+
+    /* Layout: sidebar + content */
+    .layout {
+      display:grid;
+      grid-template-columns: 280px 1fr;
+      gap:var(--gap);
+      align-items:start;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background:linear-gradient(180deg,#ffffff,#fffef5);
+      padding:18px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      position:sticky; top:20px;
+      height:fit-content;
+    }
+    .sidebar h3 { margin:0 0 10px 0; font-size:16px; }
+    .chip { display:inline-flex; padding:6px 10px; border-radius:999px; background:#fff8e8; margin:6px 6px 0 0; font-size:13px; box-shadow:0 4px 12px rgba(0,0,0,0.05); }
+    .range { width:100%; margin-top:12px; }
+
+    /* Main content */
+    .main {
+      display:flex; flex-direction:column; gap:16px;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(255,107,107,0.08), rgba(107,212,255,0.06));
+      padding:20px; border-radius:var(--radius); display:flex; gap:18px; align-items:center;
+      justify-content:space-between; box-shadow:var(--shadow);
+    }
+    .hero-left h2 { margin:0; font-size:22px; }
+    .hero-left p { margin:6px 0 0 0; color:var(--muted); }
+    .cta {
+      background: linear-gradient(90deg, var(--accent), #ff9a9a);
+      color:white; padding:12px 18px; border-radius:12px; font-weight:700; box-shadow:0 8px 20px rgba(255,107,107,0.15);
+    }
+
+    /* Product grid */
+    .controls { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    .sort { margin-left:auto; display:flex; gap:8px; align-items:center; }
+
+    .grid {
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:18px;
+      margin-top:6px;
+    }
+
+    .card {
+      background:var(--card); border-radius:var(--radius-sm); padding:12px; box-shadow:var(--shadow); overflow:hidden;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .thumb {
+      background: linear-gradient(135deg,#fff,#f7fbff);
+      height:140px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+      font-weight:700; color:#fff; position:relative; overflow:hidden;
+    }
+    .thumb .toy {
+      width:90%; height:90%; border-radius:8px; background: linear-gradient(90deg,#ffd86b 0%, #ffb3b3 100%);
+      display:flex; align-items:center; justify-content:center; color:#5a3b00; font-weight:800; font-size:20px;
+      box-shadow: 0 8px 18px rgba(170,90,20,0.12);
+    }
+    .thumb img { width:100%; height:100%; object-fit:cover; display:block; border-radius:8px; }
+    .card h4 { margin:0; font-size:15px; }
+    .price { font-weight:800; color:var(--accent); }
+    .meta { display:flex; gap:8px; align-items:center; font-size:13px; color:var(--muted); }
+
+    .buy-row { display:flex; gap:8px; align-items:center; margin-top:auto; }
+    .btn-primary { background:linear-gradient(90deg,var(--accent-2),#6bd4ff); padding:8px 12px; border-radius:10px; color:#04303c; font-weight:700; border:none; cursor:pointer; }
+    .btn-secondary { background:#fff; border-radius:10px; padding:8px 12px; box-shadow:0 6px 14px rgba(0,0,0,0.06); cursor:pointer; }
+
+    /* Footer */
+    footer { margin-top:26px; display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--muted); font-size:14px; }
+
+    /* Mobile specific */
+    .mobile-only { display:none; }
+
+    /* Responsive breakpoints */
+    @media (max-width: 1000px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { order:2; position:relative; top:auto; }
+      .hero { flex-direction:column; align-items:flex-start; }
+    }
+
+    @media (max-width: 640px) {
+      :root { --nav-h:64px; }
+      header { gap:8px; }
+      .search { min-width:120px; display:none; } /* hide big search on small */
+      .icon-btn { width:44px; height:44px; }
+      .brand p { display:none; }
+
+      .grid { grid-template-columns: 1fr; gap:14px; }
+      .wrap { padding:0 14px 80px; }
+      .logo { width:48px; height:48px; font-size:18px; border-radius:12px; }
+
+      /* mobile header: sticky top */
+      .topbar { position:sticky; top:0; z-index:60; background:transparent; padding:10px 0; backdrop-filter: blur(6px); }
+
+      /* mobile nav layout */
+      .mobile-actions { display:flex; gap:8px; align-items:center; }
+      .mobile-only { display:block; }
+      .desktop-only { display:none; }
+
+      /* Sidebar becomes accordion */
+      .sidebar { padding:14px; border-radius:12px; }
+      .controls { flex-direction:column; align-items:stretch; }
+      .sort { margin-left:0; width:100%; justify-content:space-between; }
+    }
+
+    /* little helpers */
+    .muted { color:var(--muted); font-size:13px; }
+    .badge { background:#fff; padding:6px 8px; border-radius:999px; box-shadow:0 6px 16px rgba(0,0,0,0.06); font-weight:700; }
+    .pill { padding:6px 10px; background:#fff; border-radius:999px; box-shadow:0 6px 16px rgba(0,0,0,0.06); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Top header -->
+    <div class="topbar">
+      <header>
+        <div class="brand">
+          <div class="logo">KW</div>
+          <div>
+            <h1>Kidz World</h1>
+            <p class="muted">Playful shopping for kids</p>
+          </div>
+        </div>
+
+        <!-- Desktop search + actions -->
+        <div class="nav-actions desktop-only">
+          <div class="search" role="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#999"><path d="M21 21l-4.35-4.35" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="#999" stroke-width="2" fill="none"></circle></svg>
+            <input placeholder="Search toys, clothes, books..." aria-label="Search products" />
+          </div>
+          <button class="icon-btn" aria-label="Wishlist">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.35-9.33-7.02C-0.27 9.11 4.72 3 11 6.5 11 6.5 13 4 17 6.5c3.96 2.46 5.31 8.17-1 11-3.08 1.22-4 2-4 2z" stroke="#ff6b6b" stroke-width="1.2" fill="#ffdfe0"/></svg>
+          </button>
+          <button class="icon-btn" aria-label="Cart" id="cart-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6h15l-1.5 9h-12z" stroke="#064" stroke-width="1.2" /></svg>
+          </button>
+
+          <div id="cart-status" style="display:flex; align-items:center; gap:8px; margin-left:6px;">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">🌗</button>
+            <div id="cart-count" class="badge" aria-live="polite" style="min-width:36px; text-align:center;">0</div>
+          </div>
+        </div>
+
+        <!-- Mobile hamburger + cart count -->
+        <div class="mobile-actions mobile-only">
+          <button id="hamburger" class="icon-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+          <button id="cart-btn-mobile" class="icon-btn" aria-label="Cart">🛒</button>
+          <div id="cart-count-mobile" class="badge" style="min-width:30px; text-align:center;">0</div>
+        </div>
+      </header>
+    </div>
+
+    <!-- Layout -->
+    <div class="layout">
+
+      <!-- Sidebar (filters) -->
+      <aside class="sidebar" id="sidebar">
+        <h3>Filters</h3>
+        <div class="muted">Categories</div>
+        <div style="margin:8px 0;">
+          <span class="chip">Toys</span>
+          <span class="chip">Books</span>
+          <span class="chip">Clothes</span>
+          <span class="chip">Outdoor</span>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="muted">Price range</div>
+          <input type="range" min="0" max="200" value="60" class="range" />
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="muted">Age</div>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button class="pill">0–2</button>
+            <button class="pill">3–6</button>
+            <button class="pill">7–12</button>
+          </div>
+        </div>
+
+        <div style="margin-top:18px">
+          <div class="muted">Brands</div>
+          <label style="display:block; margin-top:8px;"><input type="checkbox"> SunnyKids</label>
+          <label style="display:block;"><input type="checkbox"> PlayMakers</label>
+          <label style="display:block;"><input type="checkbox"> Little Learners</label>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="main">
+
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-left">
+            <h2 id="hero-title">Back-to-play picks — fun & safe</h2>
+            <p class="muted">Curated toys, clothes and books for curious kids. Free delivery over ₹999.</p>
+          </div>
+          <div style="display:flex; gap:12px; align-items:center;">
+            <div class="badge">New</div>
+            <button class="cta">Shop New</button>
+          </div>
+        </section>
+
+        <!-- controls -->
+        <div class="controls">
+          <div class="muted">Showing <strong>24</strong> results</div>
+          <div class="sort">
+            <label class="muted">Sort</label>
+            <select aria-label="Sort products">
+              <option value="popular">Most Popular</option>
+              <option value="new">New</option>
+              <option value="price-asc">Price: Low to High</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- product grid -->
+        <section class="grid" aria-label="Products">
+          <!-- repeating product card — duplicate as needed -->
+          <article class="card" role="article">
+            <div class="thumb" aria-hidden="false">
+              <img src="https://source.unsplash.com/800x600/?teddy-bear,toy" alt="Super Soft Teddy" loading="lazy" decoding="async" />
+            </div>
+            <h4>Super Soft Teddy</h4>
+            <div class="meta"><span class="price">₹599</span> <span style="margin-left:auto;" class="muted">4.8 ★ (1.2k)</span></div>
+            <div class="buy-row">
+              <button class="btn-primary">Add to cart</button>
+              <button class="btn-secondary">Details</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb"><img src="https://source.unsplash.com/800x600/?puzzle,jigsaw,toy" alt="Forest Jigsaw 120 pcs" loading="lazy" decoding="async" /></div>
+            <h4>Forest Jigsaw 120 pcs</h4>
+            <div class="meta"><span class="price">₹299</span> <span style="margin-left:auto;" class="muted">4.6 ★ (800)</span></div>
+            <div class="buy-row">
+              <button class="btn-primary">Add to cart</button>
+              <button class="btn-secondary">Details</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb"><img src="https://source.unsplash.com/800x600/?kids,bike" alt="Balance Bike — Pink" loading="lazy" decoding="async" /></div>
+            <h4>Balance Bike — Pink</h4>
+            <div class="meta"><span class="price">₹3499</span> <span style="margin-left:auto;" class="muted">4.7 ★ (320)</span></div>
+            <div class="buy-row">
+              <button class="btn-primary">Add to cart</button>
+              <button class="btn-secondary">Details</button>
+            </div>
+          </article>
+
+          <!-- copy the cards to simulate more items -->
+          <article class="card">
+            <div class="thumb"><img src="https://source.unsplash.com/800x600/?children,books" alt="Night-time Stories (Set of 3)" loading="lazy" decoding="async" /></div>
+            <h4>Night-time Stories (Set of 3)</h4>
+            <div class="meta"><span class="price">₹399</span> <span style="margin-left:auto;" class="muted">4.9 ★ (2.1k)</span></div>
+            <div class="buy-row">
+              <button class="btn-primary">Add to cart</button>
+              <button class="btn-secondary">Details</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb"><img src="https://source.unsplash.com/800x600/?yo-yo,toy" alt="Magic Yo-Yo (Glow)" loading="lazy" decoding="async" /></div>
+            <h4>Magic Yo-Yo (Glow)</h4>
+            <div class="meta"><span class="price">₹199</span> <span style="margin-left:auto;" class="muted">4.5 ★ (610)</span></div>
+            <div class="buy-row">
+              <button class="btn-primary">Add to cart</button>
+              <button class="btn-secondary">Details</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb"><img src="https://source.unsplash.com/800x600/?kids,sneakers" alt="Comfy Play Sneakers" loading="lazy" decoding="async" /></div>
+            <h4>Comfy Play Sneakers</h4>
+            <div class="meta"><span class="price">₹1299</span> <span style="margin-left:auto;" class="muted">4.4 ★ (410)</span></div>
+            <div class="buy-row">
+              <button class="btn-primary">Add to cart</button>
+              <button class="btn-secondary">Details</button>
+            </div>
+          </article>
+
+        </section>
+
+        <footer>
+          <div class="muted">© Kidz World 2025</div>
+          <div class="muted">Made with ❤️ • Free returns • Secure checkout</div>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle (simple)
+    (function(){
+      const ham = document.getElementById('hamburger');
+      const sidebar = document.getElementById('sidebar');
+      if(!ham || !sidebar) return;
+      let open = false;
+      ham.addEventListener('click', () => {
+        open = !open;
+        ham.setAttribute('aria-expanded', open);
+        // toggle visible state
+        if(open){
+          sidebar.style.display = 'block';
+          sidebar.style.position = 'fixed';
+          sidebar.style.right = '12px';
+          sidebar.style.top = '84px';
+          sidebar.style.width = '92%';
+          sidebar.style.zIndex = 120;
+          sidebar.style.maxWidth = '420px';
+          sidebar.style.boxShadow = '0 20px 40px rgba(0,0,0,0.12)';
+          sidebar.style.borderRadius = '14px';
+        } else {
+          // restore default for smaller screens
+          sidebar.style.display = '';
+          sidebar.style.position = '';
+          sidebar.style.right = '';
+          sidebar.style.top = '';
+          sidebar.style.width = '';
+          sidebar.style.zIndex = '';
+          sidebar.style.maxWidth = '';
+          sidebar.style.boxShadow = '';
+          sidebar.style.borderRadius = '';
+        }
+      });
+
+      // Close the menu when clicking outside on mobile
+      document.addEventListener('click', (e) => {
+        if(!open) return;
+        if(e.target.closest('#sidebar') || e.target.closest('#hamburger')) return;
+        // click outside
+        ham.click();
+      });
+    })();
+  </script>
+  <script>
+    (function(){
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Make product cards keyboard-focusable
+      document.querySelectorAll('.card').forEach(c => c.setAttribute('tabindex','0'));
+
+      const cartCountDesktop = document.getElementById('cart-count');
+      const cartCountMobile = document.getElementById('cart-count-mobile');
+
+      const cartAnnouncer = document.createElement('div');
+      cartAnnouncer.id = 'cart-announcer';
+      cartAnnouncer.setAttribute('aria-live','polite');
+      cartAnnouncer.style.position = 'absolute';
+      cartAnnouncer.style.left = '-9999px';
+      document.body.appendChild(cartAnnouncer);
+
+      let cart = 0;
+      function updateCart(n){
+        cart = n;
+        if(cartCountDesktop) cartCountDesktop.textContent = cart;
+        if(cartCountMobile) cartCountMobile.textContent = cart;
+        cartAnnouncer.textContent = `Cart: ${cart} items`;
+      }
+
+      function playPop(){
+        if(prefersReduced) return;
+        try{
+          const C = window.AudioContext || window.webkitAudioContext;
+          if(!C) return;
+          const ctx = new C();
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = 880;
+          g.gain.value = 0.001;
+          o.connect(g); g.connect(ctx.destination);
+          o.start();
+          g.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.22);
+          o.stop(ctx.currentTime + 0.25);
+        }catch(e){ /* ignore audio errors */ }
+      }
+
+      function animateButton(btn){
+        if(prefersReduced || !btn || !btn.animate) return;
+        btn.animate([
+          { transform: 'scale(1)' },
+          { transform: 'scale(1.12)' },
+          { transform: 'scale(1)' }
+        ], { duration: 260, easing: 'cubic-bezier(.2,.9,.2,1)' });
+      }
+
+      // Add-to-cart behavior
+      document.querySelectorAll('.btn-primary').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          updateCart(cart + 1);
+          playPop();
+          animateButton(btn);
+        });
+      });
+
+      // Clicking or pressing Enter/Space on a card triggers its primary button
+      document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if(e.target.tagName.toLowerCase() === 'button' || e.target.closest('button')) return;
+          const b = card.querySelector('.btn-primary');
+          if(b){ b.focus(); b.click(); }
+        });
+        card.addEventListener('keydown', (e) => {
+          if(e.key === 'Enter' || e.key === ' '){
+            e.preventDefault();
+            const b = card.querySelector('.btn-primary');
+            if(b){ b.focus(); b.click(); }
+          }
+        });
+      });
+
+      // Theme toggle: persists in localStorage
+      const themeToggle = document.getElementById('theme-toggle');
+      function setThemeDark(on){
+        try{ if(on) document.body.classList.add('theme-dark'); else document.body.classList.remove('theme-dark'); }
+        catch(e){}
+        try{ localStorage.setItem('kidz-theme-dark', on ? '1' : '0'); }catch(e){}
+      }
+      try{
+        const stored = localStorage.getItem('kidz-theme-dark');
+        if(stored === null){ setThemeDark(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }
+        else setThemeDark(stored === '1');
+      }catch(e){}
+
+      if(themeToggle){
+        themeToggle.addEventListener('click', ()=> setThemeDark(!document.body.classList.contains('theme-dark')));
+        themeToggle.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); themeToggle.click(); } });
+      }
+
+      // Cart buttons announce count and pulse
+      [document.getElementById('cart-btn'), document.getElementById('cart-btn-mobile')].forEach(b => {
+        if(!b) return;
+        b.addEventListener('click', ()=>{
+          if(!prefersReduced && b.animate) b.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}], {duration:280});
+          cartAnnouncer.textContent = `You have ${cart} items in your cart.`;
+        });
+      });
+
+      // init
+      updateCart(0);
+    })();
+  </script>
+</body>
+</html>
